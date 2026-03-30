@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion de stock</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <h1>Gestion de stock</h1>
+
+    <section class="panel">
+      <h2>Ajouter / Mettre à jour un produit</h2>
+      <form id="product-form">
+        <label>
+          Référence
+          <input type="text" id="reference" required />
+        </label>
+        <label>
+          Nom du produit
+          <input type="text" id="name" required />
+        </label>
+        <label>
+          Quantité
+          <input type="number" id="quantity" min="0" required />
+        </label>
+        <label>
+          Seuil d'alerte
+          <input type="number" id="alert-threshold" min="0" value="5" required />
+        </label>
+        <div class="form-actions">
+          <button type="submit">Ajouter / Mettre à jour</button>
+          <button type="button" id="reset-form">Réinitialiser</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Produits en stock</h2>
+      <div class="table-actions">
+        <label>
+          Filtrer :
+          <select id="filter-stock">
+            <option value="all">Tous</option>
+            <option value="low">Stock faible</option>
+          </select>
+        </label>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Réf.</th>
+            <th>Nom</th>
+            <th>Quantité</th>
+            <th>Seuil</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="product-list"></tbody>
+      </table>
+    </section>
+
+    <section class="panel alert-panel" id="alerts">
+      <h2>Alerte de stock faible</h2>
+      <ul id="alert-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
